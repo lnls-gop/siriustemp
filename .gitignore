@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# Runtime/local configuration
+runtime/settings.json
+runtime/*.tmp
+*.log
+
+# Test/tool caches
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+*~
+
+# Local archives
+*.zip
+*.tar.gz
+
+runtime/*.csv
+
+runtime/alarm_audio/
+runtime/*.csv.gz
+
+# Local deployment data (never commit)
+runtime/**
+!runtime/.gitkeep
+.env
+.env.*
+!.env.example
+.venv*/
+__pycache__/
+.pytest_cache/
+*.log
+*.tar.gz
+*.zip
+*.sha256
+*.pem
+*.key
+
+# Planilhas de uso interno
+*.[xX][lL][sS]*
+*.[oO][dD][sS]

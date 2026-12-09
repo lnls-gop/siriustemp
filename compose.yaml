@@ -1,0 +1,51 @@
+name: siriustemp
+
+services:
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: siriustemp:1.0
+    container_name: siriustemp
+
+    restart: unless-stopped
+
+    network_mode: host
+
+    environment:
+      TZ: "America/Sao_Paulo"
+
+      TEMP_DASH_HOST: "0.0.0.0"
+      TEMP_DASH_PORT: "8050"
+      TEMP_DASH_THREADS: "40"
+      TEMP_DASH_LOG_LEVEL: "INFO"
+
+      EPICS_CA_ADDR_LIST: "${EPICS_CA_ADDR_LIST:-}"
+      EPICS_CA_AUTO_ADDR_LIST: "YES"
+      EPICS_CA_MAX_ARRAY_BYTES: "10000000"
+
+      TEMP_DASH_ALL_PV_URLS: "${TEMP_DASH_ALL_PV_URLS:-}"
+      TEMP_DASH_PV_STATUS_URLS: "${TEMP_DASH_PV_STATUS_URLS:-}"
+      TEMP_DASH_ARCHIVER_TIMEOUT: "8"
+      TEMP_DASH_ARCHIVER_STATUS_BATCH: "300"
+      TEMP_DASH_ARCHIVER_CACHE_SECONDS: "60"
+      TEMP_DASH_ARCHIVER_VERIFY_SSL: "0"
+      TEMP_DASH_PROBLEM_CA_CONNECTION_TIMEOUT: "3"
+      TEMP_DASH_PROBLEM_CA_GET_TIMEOUT: "1"
+      TEMP_DASH_PROBLEM_CA_RETRY_CONNECTION_TIMEOUT: "1.5"
+      TEMP_DASH_PROBLEM_CA_RETRY_GET_TIMEOUT: "2"
+
+      TEMP_DASH_SETTINGS_FILE: "/app/runtime/settings.json"
+
+      TEMP_DASH_EVENT_LOG_FILE: "/app/runtime/temperature_events.csv"
+      TEMP_DASH_EVENT_LOG_GRACE_SECONDS: "8"
+      TEMP_DASH_EVENT_LOG_MAX_BYTES: "10485760"
+      TEMP_DASH_EVENT_LOG_RETENTION_DAYS: "90"
+      TEMP_DASH_EVENT_LOG_MAX_TOTAL_BYTES: "262144000"
+
+      TEMP_DASH_AUDIO_DIR: "/app/runtime/alarm_audio"
+      TEMP_DASH_AUDIO_MAX_BYTES: "12582912"
+
+    volumes:
+      - ./runtime:/app/runtime

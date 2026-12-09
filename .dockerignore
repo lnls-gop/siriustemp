@@ -1,0 +1,31 @@
+.git
+.gitignore
+
+.venv
+.venv-test
+__pycache__
+*.pyc
+.pytest_cache
+
+runtime/*
+!runtime/.gitkeep
+
+*.zip
+*.sha256
+
+# Local environment, credentials and generated archives
+.env
+.env.*
+!.env.example
+.venv*
+venv
+**/__pycache__
+**/*.pyc
+*.log
+*.tar.gz
+*.pem
+*.key
+
+# Planilhas de uso interno
+*.[xX][lL][sS]*
+*.[oO][dD][sS]

@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>{{ title }}</title>
+  <meta name="application-name" content="SiriusTemp">
+  <meta name="description" content="SiriusTemp — Real-time Temperature Monitoring">
+  <meta name="theme-color" content="#252a32">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+CiAgPHRpdGxlIGlkPSJ0aXRsZSI+U2lyaXVzVGVtcDwvdGl0bGU+CiAgPGRlc2MgaWQ9ImRlc2MiPkVsZWN0cm9uIG9yYml0IHN1cnJvdW5kaW5nIGEgdGVtcGVyYXR1cmUgYmFyIGNoYXJ0PC9kZXNjPgogIDxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiByeD0iMjAiIGZpbGw9IiMyNTJhMzIiLz48ZWxsaXBzZSBjeD0iNTAiIGN5PSI1MCIgcng9IjQ0IiByeT0iMjgiIHRyYW5zZm9ybT0icm90YXRlKC0zNSA1MCA1MCkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2RjZTRlZiIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPGcgZmlsbD0iIzkxYzY0YSI+CiAgICA8cmVjdCB4PSIyMyIgeT0iNTMiIHdpZHRoPSI5IiBoZWlnaHQ9IjIzIiByeD0iMS41Ii8+CiAgICA8cmVjdCB4PSIzNSIgeT0iNDEiIHdpZHRoPSI5IiBoZWlnaHQ9IjM1IiByeD0iMS41Ii8+CiAgICA8cmVjdCB4PSI0NyIgeT0iNDYiIHdpZHRoPSI5IiBoZWlnaHQ9IjMwIiByeD0iMS41Ii8+CiAgICA8cmVjdCB4PSI3MSIgeT0iMzciIHdpZHRoPSI5IiBoZWlnaHQ9IjM5IiByeD0iMS41Ii8+CiAgPC9nPgogIDxyZWN0IHg9IjU5IiB5PSIyNyIgd2lkdGg9IjkiIGhlaWdodD0iNDkiIHJ4PSIxLjUiIGZpbGw9IiNmZjIwNTUiLz4KICA8Y2lyY2xlIGN4PSI4MSIgY3k9IjIyIiByPSI2IiBmaWxsPSIjNTk4NWZmIiBzdHJva2U9IiMyNTJhMzIiIHN0cm9rZS13aWR0aD0iMS41Ii8+Cjwvc3ZnPgo=">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}?v={{ version }}">
+  <script src="{{ url_for('static', filename='vendor/echarts.min.js') }}"></script>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <main id="view" class="view-root" aria-live="polite"></main>
+  </div>
+
+
+  <div id="global-multiview-modal" class="modal global-multiview-modal hidden" role="dialog" aria-modal="true" aria-labelledby="global-multiview-title">
+    <div class="modal-backdrop" data-action="close-global-multiview"></div>
+    <section class="global-multiview-dialog">
+      <div class="modal-header global-multiview-header">
+        <div>
+          <h2 id="global-multiview-title">GLOBAL MULTIVIEW</h2>
+          <div class="settings-subtitle">Select subsystems from any SIRIUS temperature-monitoring system.</div>
+        </div>
+        <button class="icon-button" data-action="close-global-multiview" type="button" aria-label="Close Global Multiview">×</button>
+      </div>
+      <div class="global-multiview-toolbar">
+        <label class="global-multiview-search-field">
+          <span class="sr-only">Search subsystem</span>
+          <input id="global-multiview-search" type="search" autocomplete="off" placeholder="Search system or subsystem...">
+        </label>
+        <button id="global-multiview-clear" class="panel-action-button global-multiview-clear" type="button">CLEAR ALL</button>
+      </div>
+      <div id="global-multiview-list" class="global-multiview-list"></div>
+      <div class="global-multiview-footer-info">
+        <div id="global-multiview-summary" class="global-multiview-summary">0 subsystems selected · 0 PVs · 0 systems</div>
+        <div id="global-multiview-warning" class="global-multiview-warning hidden" role="status"></div>
+      </div>
+      <div class="modal-actions global-multiview-actions">
+        <button class="secondary-button" data-action="close-global-multiview" type="button">CANCEL</button>
+        <button id="global-multiview-open" class="primary-button" type="button" disabled>OPEN MULTIVIEW</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="screen-rotation-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="rotation-title">
+    <div class="modal-backdrop" data-action="close-rotation"></div>
+    <section class="global-multiview-dialog rotation-dialog">
+      <div class="modal-header global-multiview-header"><div><h2 id="rotation-title">SCREEN CYCLE</h2><div class="settings-subtitle">Automatically display selected subsystems, one graph at a time.</div></div><button class="icon-button" data-action="close-rotation" type="button" aria-label="Close Screen Cycle">×</button></div>
+      <div class="rotation-period-row"><label for="rotation-period">Default duration per screen (s)</label><input id="rotation-period" type="number" min="5" max="3600" step="1" value="30"><div class="rotation-presets"><button type="button" data-rotation-preset="10">10 s</button><button type="button" data-rotation-preset="15">15 s</button><button type="button" data-rotation-preset="30">30 s</button><button type="button" data-rotation-preset="60">60 s</button></div></div>
+      <div class="rotation-columns"><section class="rotation-column"><h3>AVAILABLE SUBSYSTEMS</h3><div class="global-multiview-toolbar"><input id="rotation-search" type="search" placeholder="Search system or subsystem…" aria-label="Search subsystems"><button id="rotation-clear" type="button" class="panel-action-button">CLEAR ALL</button></div><div id="rotation-choices" class="rotation-scroll"></div></section><section class="rotation-column"><h3>CYCLE SEQUENCE</h3><p>Use arrows to reorder. Blank duration uses the default.</p><div id="rotation-order" class="rotation-scroll"></div></section></div>
+      <div class="rotation-footer-info"><strong id="rotation-summary"></strong><span id="rotation-cycle"></span></div><div id="rotation-error" role="status"></div>
+      <div class="modal-actions global-multiview-actions"><button class="secondary-button" type="button" data-action="close-rotation">CANCEL</button><button id="rotation-start" class="primary-button" type="button" disabled>START CYCLE</button></div>
+    </section>
+  </div>
+
+  <div id="settings-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-backdrop" data-action="close-settings"></div>
+    <section class="settings-dialog">
+      <div class="modal-header settings-header">
+        <div>
+          <h2 id="settings-title">SETTINGS</h2>
+          <div class="settings-subtitle">Configure setpoint, thermal colours, alarms and chart according to the selected graph mode.</div>
+        </div>
+        <button class="icon-button" data-action="close-settings" type="button" aria-label="Close settings">×</button>
+      </div>
+
+      <div class="settings-section settings-section-target settings-target-mode-grid">
+        <label class="field full-field settings-target-field">
+          <span>Apply settings to</span>
+          <select id="settings-target"></select>
+        </label>
+        <label class="field full-field operation-mode-field">
+          <span>Mode (selected graph)</span>
+          <select id="operation-mode">
+            <option value="mode_1">ALARMS</option>
+            <option value="mode_2">THERMAL</option>
+          </select>
+        </label>
+        <div id="operation-mode-hint" class="operation-mode-hint"></div>
+      </div>
+
+      <div class="settings-card-grid">
+        <section id="thermal-settings-card" class="settings-card">
+          <div class="settings-card-title-row">
+            <h3>Temperature SP / thermal colours</h3>
+            <div class="settings-card-actions">
+              <button class="panel-action-button clear-button" type="button" data-action="clear-thermal">CLEAR</button>
+              <button class="help-button" type="button" data-help="thermal" aria-label="Help: temperature reference and thermal colours">?</button>
+            </div>
+          </div>
+          <div class="thermal-settings-layout">
+            <label class="field thermal-setpoint-field"><span>Setpoint [ºC]</span><input id="setpoint" type="number" step="any"></label>
+            <div id="thermal-range-controls" class="thermal-range-row">
+              <label class="field"><span>TR Min [ºC]</span><input id="thermal-min" type="number" step="any"></label>
+              <label class="field"><span>TR Max [ºC]</span><input id="thermal-max" type="number" step="any"></label>
+            </div>
+          </div>
+        </section>
+
+        <section id="alarm-settings-card" class="settings-card">
+          <div class="settings-card-title-row">
+            <h3>Alarm thresholds</h3>
+            <div class="settings-card-actions">
+              <button class="panel-action-button clear-button" type="button" data-action="clear-alarms">CLEAR</button>
+              <button class="help-button" type="button" data-help="alarms" aria-label="Help: alarm thresholds">?</button>
+            </div>
+          </div>
+          <div class="settings-grid">
+            <label class="field"><span>HIHI [ºC]</span><input id="major-high" type="number" step="any"></label>
+            <label class="field"><span>HI [ºC]</span><input id="minor-high" type="number" step="any"></label>
+            <label class="field"><span>LO [ºC]</span><input id="minor-low" type="number" step="any"></label>
+            <label class="field"><span>LOLO [ºC]</span><input id="major-low" type="number" step="any"></label>
+          </div>
+        </section>
+
+        <section id="temperature-range-card" class="settings-card">
+          <div class="settings-card-title-row">
+            <h3>Temperature range</h3>
+            <div class="settings-card-actions">
+              <button class="panel-action-button auto-scale-panel-button" type="button" data-action="settings-auto-scale">AUTO SCALE</button>
+              <button class="help-button" type="button" data-help="axis" aria-label="Help: graph axis limits">?</button>
+            </div>
+          </div>
+          <div class="settings-grid">
+            <label class="field"><span>Bot [ºC]</span><input id="bottom-limit" type="number" step="any"></label>
+            <label class="field"><span>Top [ºC]</span><input id="top-limit" type="number" step="any"></label>
+          </div>
+        </section>
+
+        <section id="chart-edit-card" class="settings-card">
+          <div class="settings-card-title-row">
+            <h3>Chart edit</h3>
+            <div class="settings-card-actions">
+              <button class="panel-action-button clear-button" type="button" data-action="clear-chart-edit">CLEAR</button>
+              <button class="help-button" type="button" data-help="typography" aria-label="Help: chart edit">?</button>
+            </div>
+          </div>
+          <div class="settings-grid">
+            <label class="field">
+              <span>Font (selected graph)</span>
+              <select id="font-family">
+                <option value="Arial, Helvetica, sans-serif">Arial</option>
+                <option value="Helvetica, Arial, sans-serif">Helvetica</option>
+                <option value="'Segoe UI', Arial, sans-serif">Segoe UI</option>
+                <option value="Verdana, Geneva, sans-serif">Verdana</option>
+                <option value="Tahoma, Verdana, sans-serif">Tahoma</option>
+                <option value="'DejaVu Sans', Arial, sans-serif">DejaVu Sans</option>
+                <option value="'Liberation Sans', Arial, sans-serif">Liberation Sans</option>
+                <option value="'DejaVu Sans Mono', Consolas, monospace">Monospace</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>X-axis font size (selected graph)</span>
+              <select id="x-axis-font-size">
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+                <option value="11">11</option>
+                <option value="12">12</option>
+                <option value="14">14</option>
+                <option value="16">16</option>
+                <option value="18">18</option>
+                <option value="20">20</option>
+                <option value="22">22</option>
+                <option value="24">24</option>
+                <option value="26">26</option>
+                <option value="28">28</option>
+                <option value="36">36</option>
+                <option value="48">48</option>
+                <option value="72">72</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Y-axis font size (selected graph)</span>
+              <select id="y-axis-font-size">
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+                <option value="11">11</option>
+                <option value="12">12</option>
+                <option value="14">14</option>
+                <option value="16">16</option>
+                <option value="18">18</option>
+                <option value="20">20</option>
+                <option value="22">22</option>
+                <option value="24">24</option>
+                <option value="26">26</option>
+                <option value="28">28</option>
+                <option value="36">36</option>
+                <option value="48">48</option>
+                <option value="72">72</option>
+              </select>
+            </label>
+            <div class="field axis-fields-field">
+              <span>PV fields shown on X-axis (selected graph)</span>
+              <div class="axis-field-options">
+                <label class="axis-field-option"><input id="x-field-first" type="checkbox" value="first" checked><span>First field</span></label>
+                <label class="axis-field-option"><input id="x-field-middle" type="checkbox" value="middle" checked><span>Middle field(s)</span></label>
+                <label class="axis-field-option"><input id="x-field-last" type="checkbox" value="last" checked><span>Last field</span></label>
+              </div>
+            </div>
+            <label class="field axis-gap-field">
+              <span>PV label gap (selected graph)</span>
+              <input id="x-label-gap" type="number" min="1" max="100" step="1" value="1">
+            </label>
+          </div>
+        </section>
+
+        <section class="settings-card alarm-audio-settings-card">
+          <div class="settings-card-title-row">
+            <h3>Alarm audio</h3>
+            <button class="help-button" type="button" data-help="audio" aria-label="Help: alarm audio">?</button>
+          </div>
+          <div class="settings-grid alarm-audio-settings-grid">
+            <label class="field full-field">
+              <span>Sound (selected graph)</span>
+              <select id="alarm-audio-source"></select>
+            </label>
+            <label class="field">
+              <span>Fallback tone</span>
+              <select id="alarm-audio-fallback">
+                <option value="classic">Classic</option>
+                <option value="low">Low</option>
+                <option value="pulse">Pulse</option>
+                <option value="dual">Dual Tone</option>
+              </select>
+            </label>
+            <div class="field full-field alarm-upload-field">
+              <span>Upload real audio (WAV / MP3 / OGG / M4A / AAC)</span>
+              <div class="alarm-upload-row">
+                <input id="alarm-audio-file" type="file" accept="audio/wav,audio/mpeg,audio/ogg,audio/mp4,audio/aac,.wav,.mp3,.ogg,.m4a,.aac">
+                <button id="alarm-audio-upload" class="panel-action-button" type="button">UPLOAD</button>
+                <button id="alarm-audio-preview" class="panel-action-button" type="button">PREVIEW</button>
+              </div>
+              <div class="settings-hint">Real audio is stored on the dashboard host. If it cannot be loaded, the configured fallback tone is used automatically.</div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div id="settings-error" class="settings-error" role="alert"></div>
+      <div class="modal-actions settings-actions">
+        <button id="settings-apply" class="primary-button" type="button">APPLY</button>
+        <button class="secondary-button" data-action="close-settings" type="button">CLOSE</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="display-modal" class="modal display-modal hidden" role="dialog" aria-modal="true" aria-labelledby="display-title">
+    <div class="modal-backdrop" data-action="close-display"></div>
+    <section class="display-dialog">
+      <div class="modal-header display-header">
+        <div>
+          <h2 id="display-title">DISPLAY / RESOLUTION</h2>
+          <div class="settings-subtitle">Choose automatic sizing or a fixed display profile.</div>
+        </div>
+        <button class="icon-button" data-action="close-display" type="button" aria-label="Close display settings">×</button>
+      </div>
+
+      <div class="display-detected" id="layout-detected">Display detection pending…</div>
+
+      <div class="display-card display-profile-card">
+        <div class="settings-card-title-row">
+          <h3>Display sizing</h3>
+          <button class="help-button" type="button" data-help="layout" aria-label="Help: display and resolution layout">?</button>
+        </div>
+        <div class="layout-settings-grid display-basic-grid">
+          <label class="field">
+            <span>Mode</span>
+            <select id="layout-mode">
+              <option value="auto">Automatic — recommended</option>
+              <option value="manual">Manual</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Manual profile</span>
+            <select id="layout-profile">
+              <option value="full_hd_1920x1080">FULL HD (1920 × 1080)</option>
+              <option value="monitor_1920x1200">WUXGA (1920 × 1200)</option>
+              <option value="tv_uhd">UHD (3840 × 2160)</option>
+              <option value="custom">Custom</option>
+            </select>
+          </label>
+        </div>
+        <div id="layout-custom-fields" class="layout-settings-grid display-custom-fields hidden">
+          <label class="field">
+            <span>Interface scale</span>
+            <input id="layout-ui-scale" type="number" min="0.70" max="2.00" step="0.05">
+          </label>
+          <label class="field">
+            <span>Maximum graph columns</span>
+            <input id="layout-max-columns" type="number" min="1" max="6" step="1">
+          </label>
+          <label class="field">
+            <span>Minimum graph width [px]</span>
+            <input id="layout-panel-min-width" type="number" min="320" max="1800" step="10">
+          </label>
+          <label class="field">
+            <span>Base graph height [px]</span>
+            <input id="layout-chart-height" type="number" min="300" max="1800" step="10">
+          </label>
+        </div>
+        <div id="layout-mode-hint" class="settings-hint">Automatic mode uses the available browser/screen area and is recommended for normal operation.</div>
+      </div>
+
+      <div id="display-error" class="settings-error" role="alert"></div>
+      <div class="modal-actions display-actions">
+        <button id="display-apply" class="primary-button" type="button">APPLY</button>
+        <button class="secondary-button" data-action="close-display" type="button">CLOSE</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="pv-alarm-modal" class="modal pv-alarm-modal hidden" role="dialog" aria-modal="true" aria-labelledby="pv-alarm-title">
+    <div class="modal-backdrop" data-action="close-pv-alarm"></div>
+    <section class="pv-alarm-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 id="pv-alarm-title">PV ALARM REFERENCE</h2>
+          <div id="pv-alarm-pvname" class="pv-thermal-pvname"></div>
+        </div>
+        <button class="icon-button" data-action="close-pv-alarm" type="button" aria-label="Close PV alarm editor">×</button>
+      </div>
+      <div id="pv-alarm-mode" class="scale-mode"></div>
+      <div id="pv-alarm-current" class="pv-thermal-current"></div>
+      <div class="pv-alarm-grid">
+        <label class="field"><span>Setpoint [ºC]</span><input id="pv-alarm-setpoint" type="number" step="any"></label>
+        <label class="field"><span>HIHI [ºC]</span><input id="pv-alarm-major-high" type="number" step="any"></label>
+        <label class="field"><span>HI [ºC]</span><input id="pv-alarm-minor-high" type="number" step="any"></label>
+        <label class="field"><span>LO [ºC]</span><input id="pv-alarm-minor-low" type="number" step="any"></label>
+        <label class="field"><span>LOLO [ºC]</span><input id="pv-alarm-major-low" type="number" step="any"></label>
+      </div>
+      <div class="settings-hint">These values affect only this PV while the graph is in ALARMS mode. Blank thresholds are treated as not configured. The thicker white outline identifies an active individual alarm reference; hover the bar to view its SP/alarm values.</div>
+      <div id="pv-alarm-error" class="settings-error" role="alert"></div>
+      <div class="modal-actions pv-thermal-actions">
+        <button id="pv-alarm-reset" class="scale-auto-button" type="button">RESET TO GRAPH DEFAULT</button>
+        <button id="pv-alarm-apply" class="primary-button" type="button">APPLY</button>
+        <button class="secondary-button" data-action="close-pv-alarm" type="button">CANCEL</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="help-modal" class="modal help-modal hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="modal-backdrop" data-action="close-help"></div>
+    <section class="help-dialog">
+      <div class="modal-header">
+        <h2 id="help-title">HELP</h2>
+        <button class="icon-button" data-action="close-help" type="button" aria-label="Close help">×</button>
+      </div>
+      <div id="help-content" class="help-content"></div>
+      <div class="modal-actions">
+        <button class="primary-button" data-action="close-help" type="button">OK</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="scale-modal" class="modal scale-modal hidden" role="dialog" aria-modal="true" aria-labelledby="scale-title">
+    <div class="modal-backdrop" data-action="close-scale"></div>
+    <section class="scale-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 id="scale-title">TEMPERATURE SCALE</h2>
+          <div id="scale-target-name" class="scale-target-name"></div>
+        </div>
+        <button class="icon-button" data-action="close-scale" type="button" aria-label="Close scale editor">×</button>
+      </div>
+      <div id="scale-mode" class="scale-mode"></div>
+      <div class="scale-grid">
+        <label class="field"><span>Minimum [°C]</span><input id="scale-min" type="number" step="any"></label>
+        <label class="field"><span>Maximum [°C]</span><input id="scale-max" type="number" step="any"></label>
+      </div>
+      <div class="settings-hint">Click APPLY to store these values as Bot / Top. AUTO clears both overrides and returns to dynamic scaling.</div>
+      <div id="scale-error" class="settings-error" role="alert"></div>
+      <div class="modal-actions">
+        <button id="scale-auto" class="scale-auto-button" type="button">AUTO</button>
+        <button id="scale-apply" class="primary-button" type="button">APPLY</button>
+        <button class="secondary-button" data-action="close-scale" type="button">CANCEL</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="pv-thermal-modal" class="modal pv-thermal-modal hidden" role="dialog" aria-modal="true" aria-labelledby="pv-thermal-title">
+    <div class="modal-backdrop" data-action="close-pv-thermal"></div>
+    <section class="pv-thermal-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 id="pv-thermal-title">PV THERMAL COLOUR</h2>
+          <div id="pv-thermal-pvname" class="pv-thermal-pvname"></div>
+        </div>
+        <button class="icon-button" data-action="close-pv-thermal" type="button" aria-label="Close PV thermal editor">×</button>
+      </div>
+      <div id="pv-thermal-mode" class="scale-mode"></div>
+      <div id="pv-thermal-current" class="pv-thermal-current"></div>
+      <div class="pv-thermal-grid">
+        <label class="field"><span>Setpoint [ºC]</span><input id="pv-setpoint" type="number" step="any"></label>
+        <label class="field"><span>TR Min [ºC]</span><input id="pv-thermal-min" type="number" step="any"></label>
+        <label class="field"><span>TR Max [ºC]</span><input id="pv-thermal-max" type="number" step="any"></label>
+      </div>
+      <div class="settings-hint">These values affect only this PV while the graph is in THERMAL mode. The thicker white outline identifies an active individual thermal reference; hover the bar to view its SP/TR values.</div>
+      <div id="pv-thermal-error" class="settings-error" role="alert"></div>
+      <div class="modal-actions pv-thermal-actions">
+        <button id="pv-thermal-reset" class="scale-auto-button" type="button">RESET TO GRAPH DEFAULT</button>
+        <button id="pv-thermal-apply" class="primary-button" type="button">APPLY</button>
+        <button class="secondary-button" data-action="close-pv-thermal" type="button">CANCEL</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="pv-alias-modal" class="modal pv-alias-modal hidden" role="dialog" aria-modal="true" aria-labelledby="pv-alias-title">
+    <div class="modal-backdrop" data-action="close-pv-alias"></div>
+    <section class="pv-alias-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 id="pv-alias-title">X-AXIS PV ALIAS</h2>
+          <div id="pv-alias-pvname" class="pv-thermal-pvname"></div>
+        </div>
+        <button class="icon-button" data-action="close-pv-alias" type="button" aria-label="Close PV alias editor">×</button>
+      </div>
+      <label class="field full-field">
+        <span>Alias shown on X-axis</span>
+        <input id="pv-alias-name" type="text" maxlength="120" placeholder="Optional display name">
+      </label>
+      <div class="settings-hint">Double-click an X-axis PV label to edit its alias. This changes only the X-axis text; hover, event logs and EPICS keep the real PV name.</div>
+      <div id="pv-alias-error" class="settings-error" role="alert"></div>
+      <div class="modal-actions">
+        <button id="pv-alias-clear" class="scale-auto-button" type="button">CLEAR</button>
+        <button id="pv-alias-save" class="primary-button" type="button">SAVE</button>
+        <button class="secondary-button" data-action="close-pv-alias" type="button">CANCEL</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="fatal-error" class="fatal-error hidden"></div>
+  <script src="{{ url_for('static', filename='js/charts.js') }}?v={{ version }}"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}?v={{ version }}"></script>
+</body>
+</html>
