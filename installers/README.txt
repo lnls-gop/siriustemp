@@ -4,7 +4,7 @@ Instalacao do atalho do aplicativo
 WINDOWS
 
 1. Extraia todos os arquivos do pacote ZIP.
-2. Execute Instalar_Windows.bat.
+2. Execute install_windows.bat.
 3. Aguarde a mensagem de conclusao.
 4. Abra o SiriusTemp pelo atalho criado na area de trabalho.
 
@@ -12,7 +12,7 @@ LINUX
 
 1. Extraia todos os arquivos do pacote ZIP.
 2. Abra um terminal na pasta extraida.
-3. Execute: bash Instalar_Linux.sh
+3. Execute: bash install_linux.sh
 4. Abra o SiriusTemp pelo menu de aplicativos ou pela
    area de trabalho.
 
