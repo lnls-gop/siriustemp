@@ -22,8 +22,6 @@ if [ "$icon" = applications-internet ]; then
   echo 'Aviso: sem SVG ou PNG utilizavel; sera usado o icone generico.'
 fi
 cat > "$dest/abrir.sh" <<'LAUNCHER'
-
-cat > "$dest/abrir.sh" <<'LAUNCHER'
 #!/usr/bin/env bash
 
 url='http://10.20.31.21:8050'
