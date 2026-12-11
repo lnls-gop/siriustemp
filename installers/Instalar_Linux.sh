@@ -22,16 +22,34 @@ if [ "$icon" = applications-internet ]; then
   echo 'Aviso: sem SVG ou PNG utilizavel; sera usado o icone generico.'
 fi
 cat > "$dest/abrir.sh" <<'LAUNCHER'
+
+cat > "$dest/abrir.sh" <<'LAUNCHER'
 #!/usr/bin/env bash
+
 url='http://10.20.31.21:8050'
-for browser in google-chrome google-chrome-stable chromium chromium-browser microsoft-edge microsoft-edge-stable; do
-  if command -v "$browser" >/dev/null 2>&1; then
-    exec "$browser" "--app=$url"
-  fi
+
+# Firefox e Firefox ESR
+for browser in firefox firefox-esr; do
+    if command -v "$browser" >/dev/null 2>&1; then
+        exec "$browser" -new-window "$url"
+    fi
 done
+
+# Navegadores com suporte ao modo aplicativo
+for browser in google-chrome google-chrome-stable \
+               chromium chromium-browser \
+               microsoft-edge microsoft-edge-stable; do
+    if command -v "$browser" >/dev/null 2>&1; then
+        exec "$browser" --app="$url"
+    fi
+done
+
+# Navegador padrao do sistema
 if command -v xdg-open >/dev/null 2>&1; then
-  exec xdg-open "$url"
+    exec xdg-open "$url"
 fi
+
+printf '%s\n' "ERRO: Nenhum navegador compativel encontrado." >&2
 printf '%s\n' "Abra no navegador: $url" >&2
 exit 1
 LAUNCHER
