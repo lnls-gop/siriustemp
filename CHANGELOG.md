@@ -13,3 +13,33 @@ Primeira versão oficial da SiriusTemp, baseada na versão de testes 1.10.19-tes
 - Instalação em Docker com preservação dos dados locais.
 
 As versões anteriores à v1.0 foram utilizadas durante o desenvolvimento e os testes. O histórico detalhado está preservado nas revisões anteriores deste arquivo.
+
+
+
+### Atualização dos instaladores — 11/12/2026
+
+#### Adicionado
+
+- Instaladores de atalhos para Linux e Windows.
+- Suporte ao Firefox e Firefox ESR no Linux.
+- Distribuição dos instaladores por meio das releases do GitHub.
+- Verificação de integridade dos pacotes por SHA-256.
+
+#### Corrigido
+
+- Seleção automática do navegador em ambientes Linux.
+- Falha na geração do script de inicialização.
+- Falha de abertura da aplicação pelo atalho.
+
+#### Alterado
+
+- Padronização dos nomes dos instaladores em inglês.
+- Atualização das instruções de instalação.
+- Atualização dos pacotes ZIP e TAR.GZ.
+
+#### Validado
+
+- Instalação em diferentes computadores Linux.
+- Instalação em ambiente Windows.
+
+A versão da aplicação permanece v1.0.

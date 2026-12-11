@@ -66,3 +66,37 @@ As licenças dos componentes de terceiros incorporados à aplicação estão dis
 A licença GPLv3 inclui uma permissão adicional para
 integração com PyEpics e EPICS Base, conforme
 [LICENSE-EXCEPTION.md](LICENSE-EXCEPTION.md).
+
+
+## Instalação do atalho do SiriusTemp
+
+O SiriusTemp disponibiliza instaladores de atalhos para Linux e Windows.
+
+Os instaladores permitem acessar a aplicação sem a necessidade de instalar Python, Docker ou outras dependências.
+
+### Windows
+
+1. Acesse a [release oficial v1.0](https://github.com/lnls-gop/siriustemp/releases/tag/v1.0).
+2. Baixe `SiriusTemp_Installers_v1.0.zip`.
+3. Extraia todos os arquivos.
+4. Execute `install_windows.bat`.
+5. Abra o SiriusTemp pelo atalho criado na área de trabalho.
+
+### Linux
+
+1. Acesse a [release oficial v1.0](https://github.com/lnls-gop/siriustemp/releases/tag/v1.0).
+2. Baixe `SiriusTemp_Installers_v1.0.tar.gz`.
+3. Extraia todos os arquivos.
+4. Abra um terminal no diretório extraído.
+5. Execute `bash install_linux.sh`.
+6. Abra o SiriusTemp pelo menu de aplicativos ou pela área de trabalho.
+
+Dependendo do ambiente gráfico, poderá ser necessário selecionar a opção **Allow Launching (Permitir iniciar)**.
+
+### Requisitos
+
+- Acesso à rede interna do Sirius.
+- Navegador de internet instalado.
+- Em condições normais, não são necessárias permissões de administrador.
+
+Os instaladores apenas criam atalhos de acesso à aplicação, sem modificar o servidor SiriusTemp.
