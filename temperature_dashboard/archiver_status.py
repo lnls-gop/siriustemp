@@ -82,7 +82,7 @@ def _status_batch_size():
 def _request_json(url, data=None, timeout=None):
     headers = {
         "Accept": "application/json",
-        "User-Agent": "sirius-temperature-readings/1.0",
+        "User-Agent": "sirius-temperature-readings/1.1",
     }
     if data is not None:
         headers["Content-Type"] = "application/x-www-form-urlencoded; charset=utf-8"

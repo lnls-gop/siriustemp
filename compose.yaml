@@ -6,7 +6,7 @@ services:
       context: .
       dockerfile: Dockerfile
 
-    image: siriustemp:1.0
+    image: siriustemp:1.1
     container_name: siriustemp
 
     restart: unless-stopped

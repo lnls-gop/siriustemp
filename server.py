@@ -55,7 +55,7 @@ logging.basicConfig(
 LOG = logging.getLogger("temperature_dashboard.server")
 
 APP_TITLE = "SiriusTemp"
-APP_VERSION = "1.0"
+APP_VERSION = "1.1"
 PROJECT_YEAR = datetime.now().year
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 SETTINGS_FILE = os.getenv(

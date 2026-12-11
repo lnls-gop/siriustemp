@@ -1,10 +1,10 @@
 # Instalação e manutenção
 
-A SiriusTemp v1.0 utiliza Docker Compose, Python 3.10 e Gunicorn. O servidor de produção no ambiente de produção utiliza a porta 8050.
+A SiriusTemp v1.1 utiliza Docker Compose, Python 3.10 e Gunicorn. O servidor de produção no ambiente de produção utiliza a porta 8050.
 
 ## Instalação nova
 
-Em uma máquina autorizada, com Docker e Docker Compose instalados, obtenha o código do repositório privado. Depois de publicada a tag v1.0:
+Em uma máquina autorizada, com Docker e Docker Compose instalados, obtenha o código do repositório privado. Depois de publicada a tag v1.1:
 
 ```bash
 git clone https://github.com/lnls-gop/siriustemp.git
@@ -31,7 +31,7 @@ curl -fsS --max-time 10 http://127.0.0.1:8050/api/health
 docker exec siriustemp cat /app/VERSION
 ```
 
-O container deve ficar `healthy`, com `ok: true`, `backend: EPICS CA`, `simulation: false` e versão `1.0`. São esperadas 1.672 posições de PVs e 1.670 canais únicos configurados. Confira também as leituras reais, alarmes e configurações pelo navegador.
+O container deve ficar `healthy`, com `ok: true`, `backend: EPICS CA`, `simulation: false` e versão `1.1`. São esperadas 1.672 posições de PVs e 1.670 canais únicos configurados. Confira também as leituras reais, alarmes e configurações pelo navegador.
 
 Para consultar os logs:
 

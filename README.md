@@ -6,6 +6,10 @@ A aplicação utiliza PyEpics para a leitura das PVs de temperatura e apresenta 
 
 ## Funcionalidades
 
+- Instalação de atalhos para Linux e Windows pela interface principal.
+- Download dos instaladores diretamente pelo servidor SiriusTemp.
+- Verificação de integridade por SHA-256.
+
 - Monitoramento em tempo real de 1.670 canais EPICS.
 - Visualização individual ou simultânea de vários subsistemas (Multiview).
 - Alternância automática entre gráficos (Screen Cycle).
@@ -50,11 +54,12 @@ As configurações dos gráficos, os arquivos de áudio e o histórico de evento
 - [Arquitetura da aplicação](ARCHITECTURE.md)
 - [Instalação em produção](DEPLOYMENT.md)
 - [Histórico de alterações](CHANGELOG.md)
+- [Notas da versão 1.1](RELEASE_NOTES_1.1.md)
 - [Notas da versão 1.0](RELEASE_NOTES_1.0.md)
 
 ## Versão
 
-v1.0 — primeira versão oficial.
+v1.1 — Inclusão da funcionalidade INSTALL APP.
 
 
 ## Licença
@@ -69,6 +74,10 @@ integração com PyEpics e EPICS Base, conforme
 
 
 ## Instalação do atalho do SiriusTemp
+
+A partir da versão 1.1, os instaladores também podem ser baixados diretamente pela interface principal, utilizando o botão **Install App**, localizado na barra superior direita.
+
+Os pacotes continuam na versão 1.0, pois os instaladores de atalhos não foram modificados.
 
 O SiriusTemp disponibiliza instaladores de atalhos para Linux e Windows.
 

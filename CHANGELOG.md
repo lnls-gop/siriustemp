@@ -43,3 +43,37 @@ As versões anteriores à v1.0 foram utilizadas durante o desenvolvimento e os t
 - Instalação em ambiente Windows.
 
 A versão da aplicação permanece v1.0.
+
+
+
+
+## v1.1 - 11/12/2026
+
+### Novas funcionalidades
+
+- Inclusão da opção INSTALL APP na interface principal.
+- Download dos instaladores Linux e Windows diretamente
+  pelo servidor SiriusTemp.
+- Disponibilização do checksum SHA-256 dos instaladores.
+- Instruções de instalação integradas à interface.
+
+### Melhorias de interface
+
+- Botão de instalação integrado à barra de ferramentas.
+- Ícone discreto e consistente com os demais controles.
+- Identificação da funcionalidade por tooltip.
+- Janela de instalação com opções para Linux e Windows.
+
+### Validação
+
+- Testes realizados em container Docker independente.
+- Aprovação visual e funcional da interface.
+- Validação dos downloads pela rede interna.
+- Verificação de integridade SHA-256 dos dois pacotes.
+
+### Compatibilidade
+
+- Preservação dos atalhos instalados anteriormente.
+- Nenhuma alteração na configuração das PVs.
+- Nenhuma alteração prevista nos alarmes e históricos
+  operacionais.

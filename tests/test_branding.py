@@ -15,7 +15,7 @@ def test_version_and_branding():
                    for node in ast.parse((ROOT / 'server.py').read_text()).body
                    if isinstance(node, ast.Assign) and len(node.targets) == 1
                    and isinstance(node.targets[0], ast.Name) and isinstance(node.value, ast.Constant)}
-    assert version == assignments['APP_VERSION'] == '1.0'
+    assert version == assignments['APP_VERSION'] == '1.1'
     assert assignments['APP_TITLE'] == 'SiriusTemp'
     assert f'__version__ = "{version}"' in (ROOT / 'temperature_dashboard/__init__.py').read_text()
     assert f'/{version}"' in (ROOT / 'temperature_dashboard/archiver_status.py').read_text()
@@ -36,7 +36,7 @@ def test_identity_keeps_runtime_and_storage_contracts():
     assert 'sirius.temperature_dashboard.screen_rotation' in js
     assert 'sirius.temperature_dashboard.view_state' in js
     compose = (ROOT / 'compose.yaml').read_text()
-    for text in ('name: siriustemp', 'image: siriustemp:1.0', 'network_mode: host',
+    for text in ('name: siriustemp', 'image: siriustemp:1.1', 'network_mode: host',
                  './runtime:/app/runtime', '/app/runtime/settings.json', '/app/runtime/temperature_events.csv',
                  '/app/runtime/alarm_audio', 'TEMP_DASH_PORT: "8050"'):
         assert text in compose

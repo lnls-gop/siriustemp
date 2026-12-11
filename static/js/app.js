@@ -1631,9 +1631,28 @@
     view.innerHTML = `
       <section class="landing-view">
         <div class="landing-utility-actions">
+
           ${multiviewLauncherButtonHtml("global-multiview", false, "Open Global Multiview")}
           ${rotationButtonHtml()}
           ${globalAudioButtonHtml("home-global-audio")}${logDownloadMenuHtml("home-log-download")}${displayControlButtonHtml("home-display-control")}
+          <button type="button"
+                  class="install-app-utility-button"
+                  data-action="install-app"
+                  aria-label="Install App"
+                  title="Install App">
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+              <path d="M12 3v12"/>
+              <path d="m7 10 5 5 5-5"/>
+              <path d="M4 16v5h16v-5"/>
+            </svg>
+          </button>
+
         </div>
         <div class="landing-panel">
           <div class="landing-branding">
@@ -3502,6 +3521,105 @@
   }
 
   function bindStaticActions() {
+    // SiriusTemp desktop shortcut installer
+    const installModal =
+        document.getElementById("install-app-modal");
+
+    if (installModal) {
+
+      let installPreviousFocus = null;
+
+      const closeInstallModal = () => {
+
+        installModal.classList.add("hidden");
+
+        if (installPreviousFocus &&
+            installPreviousFocus.isConnected) {
+          installPreviousFocus.focus();
+        }
+
+      };
+
+      document.addEventListener("click", (event) => {
+
+        const target = event.target;
+
+        if (!(target instanceof Element)) return;
+
+        const openButton = target.closest(
+          '[data-action="install-app"]'
+        );
+
+        if (openButton) {
+
+          installPreviousFocus = openButton;
+
+          installModal.classList.remove("hidden");
+
+          const closeButton =
+            installModal.querySelector(".install-app-close");
+
+          if (closeButton) closeButton.focus();
+
+          return;
+        }
+
+        if (target.closest(
+            '[data-action="close-install-app"]'
+        )) {
+          closeInstallModal();
+        }
+
+      });
+
+      document.addEventListener("keydown", (event) => {
+
+        if (installModal.classList.contains("hidden")) {
+          return;
+        }
+
+        if (event.key === "Escape") {
+
+          event.preventDefault();
+          event.stopImmediatePropagation();
+
+          closeInstallModal();
+
+          return;
+        }
+
+        if (event.key === "Tab") {
+
+          const items = installModal.querySelectorAll(
+            "button:not([disabled]), a[href]"
+          );
+
+          if (!items.length) return;
+
+          const first = items[0];
+          const last = items[items.length - 1];
+
+          if (event.shiftKey &&
+              document.activeElement === first) {
+
+            event.preventDefault();
+            last.focus();
+
+          } else if (!event.shiftKey &&
+                     document.activeElement === last) {
+
+            event.preventDefault();
+            first.focus();
+
+          }
+
+        }
+
+      }, true);
+
+    }
+
+
     bindRotationActions();
     // Browsers require a user gesture before Web Audio can start. Arm the
     // context silently on the first operator interaction; alarm tones can then

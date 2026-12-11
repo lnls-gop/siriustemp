@@ -1,7 +1,7 @@
 FROM python:3.10-slim-bookworm
 
 LABEL org.opencontainers.image.title="SiriusTemp" \
-      org.opencontainers.image.version="1.0" \
+      org.opencontainers.image.version="1.1" \
       org.opencontainers.image.description="Real-time Temperature Monitoring"
 
 ENV PYTHONDONTWRITEBYTECODE=1 \

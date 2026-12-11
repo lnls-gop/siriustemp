@@ -29,3 +29,8 @@ venv
 # Planilhas de uso interno
 *.[xX][lL][sS]*
 *.[oO][dD][sS]
+
+# SiriusTemp official shortcut installers
+!static/downloads/SiriusTemp_Installers_v1.0.zip
+!static/downloads/SiriusTemp_Installers_v1.0.tar.gz
+!static/downloads/SiriusTemp_Installers_v1.0.sha256

@@ -18,7 +18,130 @@
   </div>
 
 
-  <div id="global-multiview-modal" class="modal global-multiview-modal hidden" role="dialog" aria-modal="true" aria-labelledby="global-multiview-title">
+
+  <div id="install-app-modal"
+       class="modal hidden"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="install-app-title">
+
+    <div class="modal-backdrop"
+         data-action="close-install-app"></div>
+
+    <section class="install-app-dialog">
+
+      <div class="modal-header">
+        <h2 id="install-app-title">
+          INSTALL SIRIUSTEMP
+        </h2>
+
+        <button type="button"
+                class="icon-button install-app-close"
+                data-action="close-install-app"
+                aria-label="Close installation window">
+          &times;
+        </button>
+      </div>
+
+      <p class="install-app-description">
+        Create a desktop shortcut for quick access
+        to SiriusTemp.
+      </p>
+
+      <div class="install-platform-grid">
+
+        <section class="install-platform-card">
+
+          <svg class="install-platform-icon windows-icon"
+               viewBox="0 0 48 48"
+               aria-hidden="true">
+            <path fill="currentColor"
+              d="M4 9L22 6V23H4ZM25 5L44 2V23H25ZM4 26H22V43L4 40ZM25 26H44V46L25 43Z"/>
+          </svg>
+
+          <h3>WINDOWS</h3>
+
+          <p>ZIP installation package</p>
+
+          <a class="install-download-button"
+             href="{{ url_for('static', filename='downloads/SiriusTemp_Installers_v1.0.zip') }}"
+             download>
+            DOWNLOAD
+          </a>
+
+          <small>
+            Extract all files and execute
+            <code>install_windows.bat</code>.
+          </small>
+
+        </section>
+
+        <section class="install-platform-card">
+
+          <svg class="install-platform-icon linux-icon"
+               viewBox="0 0 48 48"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="3"
+               stroke-linecap="round"
+               stroke-linejoin="round"
+               aria-hidden="true">
+            <rect x="3" y="5" width="42" height="38" rx="5"/>
+            <path d="M11 16l9 8-9 8M25 32h12"/>
+          </svg>
+
+          <h3>LINUX</h3>
+
+          <p>TAR.GZ installation package</p>
+
+          <a class="install-download-button"
+             href="{{ url_for('static', filename='downloads/SiriusTemp_Installers_v1.0.tar.gz') }}"
+             download>
+            DOWNLOAD
+          </a>
+
+          <small>
+            Extract all files and execute:
+            <code>bash install_linux.sh</code>
+          </small>
+
+        </section>
+
+      </div>
+
+      <div class="install-app-notice">
+
+        <strong>Requirements</strong>
+
+        <ul>
+          <li>Access to the Sirius internal network.</li>
+          <li>Web browser installed.</li>
+          <li>No Python or Docker installation required.</li>
+          <li>Administrator privileges are normally not required.</li>
+        </ul>
+
+      </div>
+
+      <div class="install-app-footer">
+
+        <a href="{{ url_for('static', filename='downloads/SiriusTemp_Installers_v1.0.sha256') }}"
+           download>
+          SHA-256 CHECKSUM
+        </a>
+
+        <button type="button"
+                class="secondary-button"
+                data-action="close-install-app">
+          CLOSE
+        </button>
+
+      </div>
+
+    </section>
+
+  </div>
+
+<div id="global-multiview-modal" class="modal global-multiview-modal hidden" role="dialog" aria-modal="true" aria-labelledby="global-multiview-title">
     <div class="modal-backdrop" data-action="close-global-multiview"></div>
     <section class="global-multiview-dialog">
       <div class="modal-header global-multiview-header">
