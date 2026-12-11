@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-labelledby="title desc">
+  <title id="title">SiriusTemp</title>
+  <desc id="desc">Electron orbit surrounding a temperature bar chart</desc>
+  <ellipse cx="50" cy="50" rx="44" ry="28" transform="rotate(-35 50 50)" fill="none" stroke="#dce4ef" stroke-width="3"/>
+  <g fill="#91c64a">
+    <rect x="23" y="53" width="9" height="23" rx="1.5"/>
+    <rect x="35" y="41" width="9" height="35" rx="1.5"/>
+    <rect x="47" y="46" width="9" height="30" rx="1.5"/>
+    <rect x="71" y="37" width="9" height="39" rx="1.5"/>
+  </g>
+  <rect x="59" y="27" width="9" height="49" rx="1.5" fill="#ff2055"/>
+  <circle cx="81" cy="22" r="6" fill="#5985ff" stroke="#252a32" stroke-width="1.5"/>
+</svg>
